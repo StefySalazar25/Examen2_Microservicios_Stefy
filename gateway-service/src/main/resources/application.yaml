@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    gateway:
+      routes:
+        - id: clientes-route
+          uri: lb://CLIENTES-SERVICE  # <-- Cámbialo a mayúsculas
+          predicates:
+            - Path=/api/clientes/**
+        - id: productos-route
+          uri: lb://PRODUCTOS-SERVICE # <-- Cámbialo a mayúsculas
+          predicates:
+            - Path=/api/productos/**
+        - id: pedidos-route
+          uri: lb://PEDIDOS-SERVICE   # <-- Cámbialo a mayúsculas
+          predicates:
+            - Path=/api/pedidos/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
